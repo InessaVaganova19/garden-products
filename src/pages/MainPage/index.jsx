@@ -11,6 +11,7 @@ import {
 } from "../../store/categoriesSlice";
 import CategoryCard from "../../components/CategoryCard";
 import styles from "./index.module.css";
+import DiscountForm from "../../components/DiscountForm";
 
 function MainPage() {
     const dispatch = useDispatch();
@@ -43,6 +44,8 @@ function MainPage() {
                         ))}
                     </div>
                 )}
+
+                <DiscountForm />
 
                 <SectorHeader title="Sales" link="All sales" to="/sales" />
             </div>
