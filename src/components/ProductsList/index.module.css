@@ -1,0 +1,31 @@
+.filters {
+    display: flex;
+    margin-bottom: 40px;
+    gap: 40px;
+    align-items: center;
+}
+
+.filterBlock {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 80px;
+    overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+.product {
+    flex: 1;
+}
+
+.label {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    color: #282828;
+}

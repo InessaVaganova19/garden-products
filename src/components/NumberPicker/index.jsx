@@ -1,19 +1,6 @@
-// import { Minus, Plus } from "lucide-react"; // Optional: install lucide-react for icons
 import React from "react";
-import { Controller, useFormContext } from "react-hook-form";
+import { Controller } from "react-hook-form";
 import styles from "./index.module.css";
-
-// interface NumberPickerProps {
-//     name: string;
-//     label?: string;
-//     min?: number;
-//     max?: number;
-//     step?: number;
-//     defaultValue?: number;
-//     disabled?: boolean;
-//     required?: boolean;
-//     className?: string;
-// }
 
 export default function NumberPicker({
     name,
@@ -26,8 +13,6 @@ export default function NumberPicker({
     className = "",
     control,
 }) {
-    // const { control } = useFormContext();
-
     const handleIncrement = (currentValue, onChange) => {
         const newValue = currentValue + step;
         if (newValue <= max) {
@@ -45,26 +30,22 @@ export default function NumberPicker({
     const handleInputChange = (e, onChange) => {
         const value = e.target.value;
 
-        // Allow empty input for better UX
         if (value === "") {
             onChange(min);
             return;
         }
 
-        // Only allow numbers
         if (!/^\d*$/.test(value)) {
             return;
         }
 
         const numValue = parseInt(value, 10);
 
-        // Handle NaN (if input is just "-" or other invalid)
         if (isNaN(numValue)) {
             onChange(min);
             return;
         }
 
-        // Enforce min and max
         if (numValue < min) {
             onChange(min);
         } else if (numValue > max) {
@@ -75,7 +56,6 @@ export default function NumberPicker({
     };
 
     const handleBlur = (currentValue, onChange) => {
-        // Ensure value is an integer and within bounds on blur
         const intValue = Math.floor(currentValue);
         if (intValue < min) {
             onChange(min);
@@ -91,31 +71,12 @@ export default function NumberPicker({
             name={name}
             control={control}
             defaultValue={defaultValue}
-            rules={{
-                required: required ? "This field is required" : false,
-                min: {
-                    value: min,
-                    message: `Value must be at least ${min}`,
-                },
-                max: {
-                    value: max,
-                    message: `Value must be at most ${max}`,
-                },
-                validate: (value) => {
-                    // Ensure it's an integer
-                    if (!Number.isInteger(value)) {
-                        return "Value must be an integer";
-                    }
-                    return true;
-                },
-            }}
             render={({ field, fieldState }) => {
                 const { value, onChange } = field;
                 const currentValue = Number(value) || min;
 
                 return (
                     <div className={styles.wrapper + " " + className}>
-                        {/* Minus Button */}
                         <button
                             type="button"
                             onClick={() =>

@@ -12,12 +12,20 @@
     position: relative;
 }
 
+.card:hover .buttonWrapper {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
 .photo {
     background: #eee center / cover no-repeat;
     height: 284px;
     width: 100%;
     margin-bottom: 20px;
     border-bottom: 1px solid #dddddd;
+    position: relative;
+    overflow: hidden;
 }
 
 .discountPercentage {
@@ -32,6 +40,22 @@
     line-height: 130%;
     letter-spacing: 0.03em;
     color: #ffffff;
+}
+
+.buttonWrapper {
+    width: 100%;
+    position: absolute;
+    display: flex;
+    bottom: 0;
+    padding: 16px;
+    transition: 0.2s ease-in-out;
+    transform: translateY(80px);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.button {
+    flex: 1;
 }
 
 .info {

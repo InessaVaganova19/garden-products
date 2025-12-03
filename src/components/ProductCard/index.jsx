@@ -1,15 +1,31 @@
 import React from "react";
-import styles from "./index.module.css";
-import { fetchImg } from "../../utils/serverAssets";
+import { useDispatch } from "react-redux";
 import { NavLink } from "react-router-dom";
+import { addItem } from "../../store/cartSlice";
+import { fetchImg } from "../../utils/serverAssets";
+import Button from "../Button";
+import styles from "./index.module.css";
 
-export default function CategoryCard({ className, options }) {
+export default function ProductCard({ className, options }) {
     const { id, title, image, price, discont_price: discountPrice } = options;
 
     const discountPercentage =
         discountPrice !== null
             ? Math.round(100 * (1 - discountPrice / price))
             : null;
+
+    const dispatch = useDispatch();
+
+    function onAddToCart(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        dispatch(
+            addItem({
+                item: options,
+                quantity: 1,
+            })
+        );
+    }
 
     return (
         <NavLink className={className} to={"/products/" + id}>
@@ -23,6 +39,12 @@ export default function CategoryCard({ className, options }) {
                             -{discountPercentage}%
                         </div>
                     )}
+
+                    <div className={styles.buttonWrapper}>
+                        <Button className={styles.button} onClick={onAddToCart}>
+                            Add to cart
+                        </Button>
+                    </div>
                 </div>
 
                 <div className={styles.info}>
