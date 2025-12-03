@@ -1,0 +1,37 @@
+.button {
+    /* btn card=normal */
+
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 32px;
+    border: none;
+
+    /* width: 284px;
+    height: 58px; */
+
+    /* green */
+    background: #339933;
+    border-radius: 6px;
+
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    text-align: center;
+
+    /* txt/white */
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #282828;
+    color: #ffffff;
+}
+
+.buttonActive {
+    background: transparent;
+    color: #339933;
+}

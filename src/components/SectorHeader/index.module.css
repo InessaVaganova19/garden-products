@@ -1,0 +1,14 @@
+.wrapper {
+    display: flex;
+    margin-bottom: 40px;
+}
+
+.title {
+    margin-right: 32px;
+}
+
+.line {
+    height: 1px;
+    background: #dddddd;
+    flex: 1;
+}

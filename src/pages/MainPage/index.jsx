@@ -1,5 +1,11 @@
+import Banner from "../../components/Banner";
+
 function MainPage() {
-    return <></>;
+    return (
+        <>
+            <Banner />
+        </>
+    );
 }
 
 export default MainPage;

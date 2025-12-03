@@ -1,0 +1,27 @@
+.button {
+    /* display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center; */
+    background: transparent;
+    padding: 8px 16px;
+
+    /* width: 142px;
+    height: 36px; */
+
+    /* grey divider */
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 126%;
+    /* or 20px */
+    text-align: center;
+
+    color: #8b8b8b;
+}
+
+.button:active {
+    color: #282828;
+}

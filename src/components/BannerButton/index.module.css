@@ -1,0 +1,33 @@
+.button {
+    padding: 16px 32px;
+
+    /* white */
+    background: #ffffff;
+    border-radius: 6px;
+    border: none;
+
+    /* Add to cart */
+
+    /* width: 452px; */
+    /* height: 26px; */
+
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+
+    color: #282828;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #282828;
+    color: #ffffff;
+}
+
+.buttonActive {
+    background: transparent;
+    color: #339933;
+}
