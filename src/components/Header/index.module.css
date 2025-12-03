@@ -19,3 +19,11 @@
     gap: 32px;
     justify-content: center;
 }
+
+.link {
+    font-weight: 500;
+}
+
+.linkActive {
+    color: #339933;
+}

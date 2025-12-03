@@ -1,5 +1,5 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
@@ -17,4 +17,15 @@ code {
 a {
     text-decoration: none;
     color: inherit;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 110%;
+    color: #282828;
+}
+
+.container {
+    margin: 0 40px;
 }

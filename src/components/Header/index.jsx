@@ -25,13 +25,11 @@ function Header() {
                             <NavLink
                                 key={link.to}
                                 to={link.to}
-                                // className={({ isActive }) =>
-                                //     `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                                //         isActive
-                                //             ? "text-green-600 bg-green-50"
-                                //             : "text-gray-700 hover:text-green-600 hover:bg-green-50"
-                                //     }`
-                                // }
+                                className={({ isActive }) =>
+                                    `${styles.link} ${
+                                        isActive ? styles.linkActive : ""
+                                    }`
+                                }
                             >
                                 {link.label}
                             </NavLink>

@@ -1,0 +1,17 @@
+.contactCards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.map {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 80px;
+}
+
+.icons {
+    display: flex;
+    gap: 16px;
+}
