@@ -2,14 +2,15 @@ import React from "react";
 import { Provider } from "react-redux";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import MainPage from "./pages/MainPage";
-import { store } from "./store";
 import CategoriesPage from "./pages/CategoriesPage";
+import MainPage from "./pages/MainPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import ProductPage from "./pages/ProductPage";
+import ProductsPage from "./pages/ProductsPage";
+import SalesPage from "./pages/SalesPage";
+import ShoppingCartPage from "./pages/ShoppingCartPage";
+import { store } from "./store";
 import ScrollToTop from "./utils/ScrollToTop";
-// import AllProductsPage from './pages/AllProductsPage';
-// import AllSalesPage from './pages/AllSalesPage';
-// import ShoppingCartPage from './pages/ShoppingCartPage';
-// import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
     return (
@@ -23,10 +24,11 @@ function App() {
                             path="/categories"
                             element={<CategoriesPage />}
                         />
-                        {/* <Route path="/products" element={<AllProductsPage />} />
-            <Route path="/sales" element={<AllSalesPage />} />
-            <Route path="/cart" element={<ShoppingCartPage />} />
-            <Route path="*" element={<NotFoundPage />} /> */}
+                        <Route path="/products/:id" element={<ProductPage />} />
+                        <Route path="/products" element={<ProductsPage />} />
+                        <Route path="/sales" element={<SalesPage />} />
+                        <Route path="/cart" element={<ShoppingCartPage />} />
+                        <Route path="*" element={<NotFoundPage />} />
                     </Routes>
                 </Layout>
             </Router>

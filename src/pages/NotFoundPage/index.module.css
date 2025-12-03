@@ -1,0 +1,49 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+    margin-bottom: 80px;
+}
+
+.photo {
+    height: 270px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.photoDigit {
+    line-height: 1;
+    font-size: 245px;
+    color: #339933;
+    font-weight: 800;
+}
+
+.photoImage {
+    height: 270px;
+    object-fit: contain;
+    flex: 0 300px;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 110%;
+    text-align: center;
+
+    color: #282828;
+    margin: 0;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    color: #8b8b8b;
+    text-align: center;
+    margin: 0;
+    margin-bottom: 32px;
+}

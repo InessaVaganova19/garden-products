@@ -10,7 +10,7 @@ function Header() {
         { to: "/", label: "Main Page" },
         { to: "/categories", label: "Categories" },
         { to: "/products", label: "All Products" },
-        { to: "/sales", label: "Sales" },
+        { to: "/sales", label: "All Sales" },
     ];
 
     return (
@@ -19,7 +19,6 @@ function Header() {
                 <div className={styles.container}>
                     <Logo />
 
-                    {/* Navigation Links */}
                     <div className={styles.links}>
                         {navLinks.map((link) => (
                             <NavLink
