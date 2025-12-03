@@ -4,22 +4,35 @@ import Banner from "../../components/Banner";
 import SectorHeader from "../../components/SectorHeader";
 
 import { useDispatch } from "react-redux";
+import CategoryCard from "../../components/CategoryCard";
+import DiscountForm from "../../components/DiscountForm";
+import ProductCard from "../../components/ProductCard";
 import {
     fetchAllCategories,
     selectAllCategories,
     selectCategoriesLoading,
 } from "../../store/categoriesSlice";
-import CategoryCard from "../../components/CategoryCard";
+import {
+    fetchAllProducts,
+    selectAllSaleProducts,
+    selectProductsLoading,
+} from "../../store/productsSlice";
 import styles from "./index.module.css";
-import DiscountForm from "../../components/DiscountForm";
 
 function MainPage() {
     const dispatch = useDispatch();
     const categories = useSelector(selectAllCategories);
     const categoriesLoading = useSelector(selectCategoriesLoading);
 
+    const products = useSelector(selectAllSaleProducts);
+    const productsLoading = useSelector(selectProductsLoading);
+
     useEffect(() => {
         dispatch(fetchAllCategories());
+    }, [dispatch]);
+
+    useEffect(() => {
+        dispatch(fetchAllProducts());
     }, [dispatch]);
 
     return (
@@ -48,6 +61,19 @@ function MainPage() {
                 <DiscountForm />
 
                 <SectorHeader title="Sales" link="All sales" to="/sales" />
+
+                {productsLoading && <div>Loading products</div>}
+                {!productsLoading && (
+                    <div className={styles.products}>
+                        {products.slice(0, 4).map((product) => (
+                            <ProductCard
+                                key={product.id}
+                                options={product}
+                                className={styles.product}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </>
     );

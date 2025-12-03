@@ -56,3 +56,7 @@
     color: #ffffff;
     outline: none;
 }
+
+.input::placeholder {
+    color: #ffffff;
+}

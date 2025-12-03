@@ -1,9 +1,22 @@
 .categories {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     gap: 32px;
     margin-bottom: 80px;
 }
 
 .category {
+    flex: 1;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 80px;
+    overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+.product {
     flex: 1;
 }

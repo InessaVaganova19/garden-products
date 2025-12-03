@@ -1,0 +1,75 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    height: 422px;
+
+    /* grey divider */
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo {
+    background: #eee center / cover no-repeat;
+    height: 284px;
+    width: 100%;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.discountPercentage {
+    padding: 4px 8px;
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    background: #339933;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+}
+
+.info {
+    padding: 0 32px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.title {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    color: #282828;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.priceLine {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.price {
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 110%;
+    color: #282828;
+}
+
+.discountPrice {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    text-decoration-line: line-through;
+    color: #8b8b8b;
+    margin-bottom: 2px;
+}
