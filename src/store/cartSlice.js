@@ -58,7 +58,7 @@ const cartSlice = createSlice({
                     ...action.payload.item,
                     quantity: action.payload.quantity,
                 });
-                state.totalItems += 1;
+                state.totalItems += action.payload.quantity;
                 state.totalAmount += price;
             }
         },
