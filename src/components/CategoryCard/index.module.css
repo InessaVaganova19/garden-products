@@ -1,0 +1,19 @@
+.card {
+    display: flex;
+    flex-direction: column;
+}
+
+.photo {
+    background: #eee center / cover no-repeat;
+    height: 350px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.title {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    text-align: center;
+    color: #282828;
+}

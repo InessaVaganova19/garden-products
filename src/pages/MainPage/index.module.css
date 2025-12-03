@@ -1,29 +1,9 @@
-.nav {
-    height: 128px;
-    padding: 0 40px;
+.categories {
     display: flex;
-    align-items: center;
-    width: 100%;
-    border-bottom: 1px solid #dddddd;
-}
-
-.container {
-    display: flex;
-    align-items: center;
-    flex: 1;
-}
-
-.links {
-    display: flex;
-    flex: 1;
     gap: 32px;
-    justify-content: center;
+    margin-bottom: 80px;
 }
 
-.link {
-    font-weight: 500;
-}
-
-.linkActive {
-    color: #339933;
+.category {
+    flex: 1;
 }

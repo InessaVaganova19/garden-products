@@ -1,0 +1,13 @@
+.container {
+    padding-top: 116px;
+}
+
+.categories {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 80px;
+}
+
+.category {
+    flex: 1;
+}
