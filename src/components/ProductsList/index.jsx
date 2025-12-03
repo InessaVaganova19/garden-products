@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { useForm } from "react-hook-form";
@@ -8,16 +8,20 @@ import {
     fetchAllProducts,
     selectFilteredProducts,
     selectProductsLoading,
-    updateFilters,
 } from "../../store/productsSlice";
+import { filterProducts } from "../../utils/filterProducts";
 import Checkbox from "../Checkbox";
 import NumberInput from "../NumberInput";
 import Select from "../Select";
 import styles from "./index.module.css";
 
-function ProductsList({ onlyDiscount = false }) {
+function ProductsList({
+    onlyDiscount = false,
+    allProductsSelector = selectFilteredProducts,
+}) {
     const dispatch = useDispatch();
-    const products = useSelector(selectFilteredProducts);
+    const allProducts = useSelector(allProductsSelector);
+    const [products, setProducts] = useState([]);
     const productsLoading = useSelector(selectProductsLoading);
 
     const sortOptions = [
@@ -36,11 +40,21 @@ function ProductsList({ onlyDiscount = false }) {
         },
     });
 
-    const formValues = watch();
+    const fromWatch = watch("from");
+    const toWatch = watch("to");
+    const discountedItemsWatch = watch("discountedItems");
+    const sortWatch = watch("sort");
 
     useEffect(() => {
-        dispatch(updateFilters(formValues));
-    }, [formValues, dispatch]);
+        setProducts(
+            filterProducts(allProducts, {
+                from: fromWatch,
+                to: toWatch,
+                discountedItems: discountedItemsWatch,
+                sort: sortWatch,
+            })
+        );
+    }, [fromWatch, toWatch, discountedItemsWatch, sortWatch, allProducts]);
 
     useEffect(() => {
         dispatch(fetchAllProducts());

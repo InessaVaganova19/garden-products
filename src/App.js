@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import CategoriesPage from "./pages/CategoriesPage";
+import CategoryProductsPage from "./pages/CategoryProductsPage";
 import MainPage from "./pages/MainPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProductPage from "./pages/ProductPage";
@@ -23,6 +24,10 @@ function App() {
                         <Route
                             path="/categories"
                             element={<CategoriesPage />}
+                        />
+                        <Route
+                            path="/categories/:id"
+                            element={<CategoryProductsPage />}
                         />
                         <Route path="/products/:id" element={<ProductPage />} />
                         <Route path="/products" element={<ProductsPage />} />
