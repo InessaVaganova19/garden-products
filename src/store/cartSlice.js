@@ -9,10 +9,23 @@ const initialState = {
     totalAmount: 0,
     totalItems: 0,
     orderCreated: false,
+    discountLoading: false,
+    discountReceived: false,
 };
 
 export const makeOrder = createAsyncThunk("cart/makeOrder", async (product) => {
     const response = await fetch(`${API_BASE_URL}/order/send`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+    });
+    const data = await response.json();
+    return data;
+});
+
+export const sendDiscount = createAsyncThunk("cart/sendDiscount", async (product) => {
+    const response = await fetch(`${API_BASE_URL}/sale/send`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -103,6 +116,18 @@ const cartSlice = createSlice({
             .addCase(makeOrder.rejected, (state, action) => {
                 state.orderLoading = false;
                 state.error = action.error.message;
+            })
+            .addCase(sendDiscount.pending, (state) => {
+                state.discountLoading = true;
+                state.error = null;
+            })
+            .addCase(sendDiscount.fulfilled, (state, action) => {
+                state.discountLoading = false;
+                state.discountReceived = true;
+            })
+            .addCase(sendDiscount.rejected, (state, action) => {
+                state.discountLoading = false;
+                state.error = action.error.message;
             });
     },
 });
@@ -122,5 +147,6 @@ export const selectCartLoading = (state) => state.cart.loading;
 export const selectCartError = (state) => state.cart.error;
 export const selectCartOrderLoading = (state) => state.cart.orderLoading;
 export const selectCartOrderCreated = (state) => state.cart.orderCreated;
+export const selectCartDiscountReceived = (state) => state.cart.discountReceived;
 
 export default cartSlice.reducer;

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -13,13 +13,11 @@ export default function OrderForm() {
     const { register, handleSubmit } = useForm();
     const itemCount = useSelector(selectCartItemCount);
     const total = useSelector(selectCartTotal);
-    const [orderCreated, setOrderCreated] = useState(false);
 
     const dispatch = useDispatch();
 
     function onSubmit(data) {
         dispatch(makeOrder(data));
-        setOrderCreated(true);
     }
 
     return (
