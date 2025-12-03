@@ -4,7 +4,7 @@ import styles from "./index.module.css";
 export default function CartIcon({ value }) {
     return (
         <div className={styles.wrapper}>
-            {value && <div className={styles.elements}>{value}</div>}
+            {value ? <div className={styles.elements}>{value}</div> : ''}
             <svg
                 width="44"
                 height="48"

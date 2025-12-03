@@ -19,7 +19,6 @@ export default function CategoriesPage() {
     useEffect(() => {
         dispatch(fetchAllCategories());
     }, [dispatch]);
-    console.log(categories);
 
     return (
         <div className={styles.container + " container"}>

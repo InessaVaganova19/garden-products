@@ -18,6 +18,7 @@
 
     color: #282828;
     cursor: pointer;
+    outline: none;
 }
 
 .button:hover {

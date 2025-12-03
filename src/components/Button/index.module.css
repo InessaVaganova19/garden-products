@@ -24,6 +24,7 @@
     /* txt/white */
     color: #ffffff;
     cursor: pointer;
+    outline: none;
 }
 
 .button:hover {

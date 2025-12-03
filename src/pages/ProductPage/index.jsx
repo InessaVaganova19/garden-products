@@ -1,7 +1,10 @@
 import React, { useEffect } from "react";
+import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
+import NumberPicker from "../../components/NumberPicker";
+import { addItem } from "../../store/cartSlice";
 import {
     fetchProductById,
     selectCurrentProduct,
@@ -11,6 +14,10 @@ import { fetchImg } from "../../utils/serverAssets";
 import styles from "./index.module.css";
 
 export default function ProductPage() {
+    const { control, getValues } = useForm({
+        defaultValues: { quantity: 1 },
+    });
+
     const { id } = useParams();
     const dispatch = useDispatch();
     const product = useSelector(selectCurrentProduct);
@@ -29,6 +36,15 @@ export default function ProductPage() {
     const discountPercentage = Math.round(
         100 * (1 - discountPrice / product.price)
     );
+
+    const onAddToCart = () => {
+        dispatch(
+            addItem({
+                item: product,
+                quantity: getValues().quantity,
+            })
+        );
+    };
 
     return (
         <div className={styles.container + " container"}>
@@ -60,7 +76,10 @@ export default function ProductPage() {
                 </div>
 
                 <div className={styles.cartLine}>
-                    <Button className={styles.cartButton}>Add to cart</Button>
+                    <NumberPicker control={control} name="quantity" />
+                    <Button onClick={onAddToCart} className={styles.cartButton}>
+                        Add to cart
+                    </Button>
                 </div>
                 <p className={styles.descriptionTitle}>Description</p>
                 <p className={styles.description}>{product.description}</p>

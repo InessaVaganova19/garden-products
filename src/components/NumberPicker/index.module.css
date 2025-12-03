@@ -1,0 +1,52 @@
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0px;
+    width: 200px;
+    height: 58px;
+}
+
+.input {
+    padding: 0px;
+
+    margin: 0 auto;
+    width: 96px;
+    height: 58px;
+
+    border-width: 1px 0px;
+    border-style: solid;
+    border-color: #dddddd;
+
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    text-align: center;
+
+    /* txt/black */
+    color: #282828;
+    margin-left: -6px;
+    outline: none;
+}
+
+.minus,
+.plus {
+    background: none;
+    padding: 0px;
+
+    margin: 0 auto;
+    width: 58px;
+    min-width: 58px;
+    height: 58px;
+    flex: 0 58px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.plus {
+    margin-left: -6px;
+}
