@@ -6,17 +6,18 @@ import { useDispatch } from "react-redux";
 import ProductCard from "../../components/ProductCard";
 import {
     fetchAllProducts,
-    selectAllProducts,
+    selectFilteredProducts,
     selectProductsLoading,
+    updateFilters,
 } from "../../store/productsSlice";
 import Checkbox from "../Checkbox";
 import NumberInput from "../NumberInput";
 import Select from "../Select";
 import styles from "./index.module.css";
 
-function ProductsList() {
+function ProductsList({ onlyDiscount = false }) {
     const dispatch = useDispatch();
-    const products = useSelector(selectAllProducts);
+    const products = useSelector(selectFilteredProducts);
     const productsLoading = useSelector(selectProductsLoading);
 
     const sortOptions = [
@@ -30,7 +31,7 @@ function ProductsList() {
         defaultValues: {
             from: 0,
             to: 999999,
-            discountedItems: false,
+            discountedItems: onlyDiscount,
             sort: "default",
         },
     });
@@ -38,12 +39,8 @@ function ProductsList() {
     const formValues = watch();
 
     useEffect(() => {
-        console.log(formValues);
-    }, [formValues]);
-
-    useEffect(() => {
-        dispatch(fetchAllProducts());
-    }, [dispatch]);
+        dispatch(updateFilters(formValues));
+    }, [formValues, dispatch]);
 
     useEffect(() => {
         dispatch(fetchAllProducts());
@@ -66,10 +63,17 @@ function ProductsList() {
                             placeholder="to"
                         />
                     </div>
-                    <div className={styles.filterBlock}>
-                        <label className={styles.label}>Discounted items</label>
-                        <Checkbox name="discountedItems" control={control} />
-                    </div>
+                    {!onlyDiscount && (
+                        <div className={styles.filterBlock}>
+                            <label className={styles.label}>
+                                Discounted items
+                            </label>
+                            <Checkbox
+                                name="discountedItems"
+                                control={control}
+                            />
+                        </div>
+                    )}
                     <div className={styles.filterBlock}>
                         <label className={styles.label}>Sorted</label>
                         <Select
