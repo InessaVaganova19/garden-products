@@ -1,0 +1,102 @@
+.container {
+    padding-top: 116px;
+    display: flex;
+    gap: 32px;
+    margin-bottom: 80px;
+    justify-content: center;
+}
+
+.photoWrapper {
+    flex: 0 780px;
+    min-width: 780px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.photo {
+    max-height: 572px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    max-width: 548px;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 110%;
+    letter-spacing: 0.03em;
+
+    color: #282828;
+    margin: 0;
+    margin-bottom: 32px;
+}
+
+.priceLine {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 32px;
+    position: relative;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 110%;
+    color: #282828;
+    margin-right: 16px;
+}
+
+.discountPrice {
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 130%;
+    text-decoration-line: line-through;
+
+    color: #8b8b8b;
+}
+
+.percentageDiscount {
+    align-self: flex-start;
+
+    padding: 4px 8px;
+    background: #339933;
+    border-radius: 6px;
+
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0.03em;
+
+    color: #ffffff;
+}
+
+.cartLine {
+    display: flex;
+    gap: 32px;
+    height: 58px;
+    margin-bottom: 32px;
+}
+
+.cartButton {
+    flex: 1;
+}
+
+.descriptionTitle {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    color: #282828;
+    margin: 0;
+    margin-bottom: 16px;
+}
+
+.description {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 130%;
+    color: #282828;
+}

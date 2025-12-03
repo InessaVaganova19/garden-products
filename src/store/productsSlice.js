@@ -4,7 +4,6 @@ import { API_BASE_URL } from "../consts";
 const initialState = {
     allProducts: [],
     currentProduct: null,
-    productProducts: [],
     loading: false,
     error: null,
 };
@@ -66,8 +65,8 @@ const productsSlice = createSlice({
             })
             .addCase(fetchProductById.fulfilled, (state, action) => {
                 state.loading = false;
-                state.currentProduct = action.payload.product;
-                state.productProducts = action.payload.data;
+                state.currentProduct = action.payload[0];
+                console.log(state.currentProduct);
             })
             .addCase(fetchProductById.rejected, (state, action) => {
                 state.loading = false;
@@ -82,8 +81,6 @@ export const selectAllProducts = (state) => state.products.allProducts;
 export const selectAllSaleProducts = (state) => state.products.allProducts.filter(product => product.discont_price !== null);
 export const selectCurrentProduct = (state) =>
     state.products.currentProduct;
-export const selectProductProducts = (state) =>
-    state.products.productProducts;
 export const selectProductsLoading = (state) => state.products.loading;
 export const selectProductsError = (state) => state.products.error;
 
