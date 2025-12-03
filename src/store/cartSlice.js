@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { API_BASE_URL } from "../consts";
 
 const initialState = {
     items: [],
@@ -7,10 +8,11 @@ const initialState = {
     error: null,
     totalAmount: 0,
     totalItems: 0,
+    orderCreated: false,
 };
 
 export const makeOrder = createAsyncThunk("cart/makeOrder", async (product) => {
-    const response = await fetch("/order/send", {
+    const response = await fetch(`${API_BASE_URL}/order/send`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -29,27 +31,36 @@ const cartSlice = createSlice({
                 (item) => item.id === action.payload.item.id
             );
 
+            const price =
+                action.payload.item.discont_price !== null
+                    ? action.payload.item.discont_price
+                    : action.payload.item.price;
+
             if (existingItem) {
                 existingItem.quantity += action.payload.quantity;
                 state.totalItems += action.payload.quantity;
+                state.totalAmount += action.payload.quantity * price;
             } else {
                 state.items.push({
                     ...action.payload.item,
                     quantity: action.payload.quantity,
                 });
                 state.totalItems += 1;
+                state.totalAmount += price;
             }
-
-            state.totalAmount += action.payload.price;
         },
         removeItem: (state, action) => {
             const index = state.items.findIndex(
                 (item) => item.id === action.payload
             );
             if (index !== -1) {
-                state.totalAmount -=
-                    state.items[index].price * state.items[index].quantity;
-                state.totalItems -= state.items[index].quantity;
+                const item = state.items[index];
+                const price =
+                    item.discont_price !== null
+                        ? item.discont_price
+                        : item.price;
+                state.totalAmount -= price * item.quantity;
+                state.totalItems -= item.quantity;
                 state.items.splice(index, 1);
             }
         },
@@ -58,8 +69,13 @@ const cartSlice = createSlice({
             const item = state.items.find((item) => item.id === id);
 
             if (item) {
+                const price =
+                    item.discont_price !== null
+                        ? item.discont_price
+                        : item.price;
+
                 const quantityDiff = quantity - item.quantity;
-                state.totalAmount += item.price * quantityDiff;
+                state.totalAmount += price * quantityDiff;
                 state.totalItems += quantityDiff;
                 item.quantity = quantity;
             }
@@ -68,6 +84,9 @@ const cartSlice = createSlice({
             state.items = [];
             state.totalAmount = 0;
             state.totalItems = 0;
+        },
+        clearOrderCreated: (state) => {
+            state.orderCreated = false;
         },
     },
     extraReducers: (builder) => {
@@ -79,6 +98,7 @@ const cartSlice = createSlice({
             .addCase(makeOrder.fulfilled, (state, action) => {
                 state.orderLoading = false;
                 state.items = [];
+                state.orderCreated = true;
             })
             .addCase(makeOrder.rejected, (state, action) => {
                 state.orderLoading = false;
@@ -87,13 +107,20 @@ const cartSlice = createSlice({
     },
 });
 
-export const { addItem, removeItem, updateQuantity, clearCart } =
-    cartSlice.actions;
+export const {
+    addItem,
+    removeItem,
+    updateQuantity,
+    clearCart,
+    clearOrderCreated,
+} = cartSlice.actions;
 
 export const selectCartItems = (state) => state.cart.items;
 export const selectCartTotal = (state) => state.cart.totalAmount;
 export const selectCartItemCount = (state) => state.cart.totalItems;
 export const selectCartLoading = (state) => state.cart.loading;
 export const selectCartError = (state) => state.cart.error;
+export const selectCartOrderLoading = (state) => state.cart.orderLoading;
+export const selectCartOrderCreated = (state) => state.cart.orderCreated;
 
 export default cartSlice.reducer;

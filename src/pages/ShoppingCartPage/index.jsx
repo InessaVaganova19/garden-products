@@ -6,6 +6,8 @@ import { selectCartItems } from "../../store/cartSlice";
 import CartItem from "../../components/CartItem";
 import { NavLink } from "react-router-dom";
 import Button from "../../components/Button";
+import OrderForm from "../../components/OrderForm";
+import OrderCreated from "../../components/OrderCreated";
 
 export default function ShoppingCartPage() {
     const items = useSelector(selectCartItems);
@@ -18,6 +20,8 @@ export default function ShoppingCartPage() {
                 to="/"
             />
 
+            <OrderCreated />
+
             {!items.length && (
                 <>
                     <p className={styles.emptyText}>
@@ -29,13 +33,18 @@ export default function ShoppingCartPage() {
                 </>
             )}
 
-            <div className={styles.line}>
-                <div className={styles.items}>
-                    {items.map((item) => (
-                        <CartItem key={item.id} options={item} />
-                    ))}
-                </div>
-            </div>
+            {items.length ? (
+                <>
+                    <div className={styles.line}>
+                        <div className={styles.items}>
+                            {items.map((item) => (
+                                <CartItem key={item.id} options={item} />
+                            ))}
+                        </div>
+                        <OrderForm />
+                    </div>
+                </>
+            ) : null}
         </div>
     );
 }
