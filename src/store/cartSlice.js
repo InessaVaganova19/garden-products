@@ -31,6 +31,7 @@ const cartSlice = createSlice({
 
             if (existingItem) {
                 existingItem.quantity += action.payload.quantity;
+                state.totalItems += action.payload.quantity;
             } else {
                 state.items.push({
                     ...action.payload.item,

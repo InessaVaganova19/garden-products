@@ -1,0 +1,24 @@
+.container {
+    padding-top: 40px;
+    margin-bottom: 80px;
+}
+
+.line {
+    display: flex;
+    gap: 32px;
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.emptyText {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    color: #282828;
+    margin: 0;
+    margin-bottom: 32px;
+}

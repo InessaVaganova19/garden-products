@@ -11,12 +11,6 @@
 
     background: #339933;
     border-radius: 13px;
-    /* left: calc(50% - 12px / 2);
-    top: calc(50% - 11px / 2 - 0.5px); */
-
-    /* left: calc(50% - 12px / 2); */
-    /* top: calc(50% - 11px / 2 - 0.5px); */
-
     font-weight: 600;
     font-size: 12px;
     line-height: 90%;
@@ -25,4 +19,5 @@
     text-align: center;
     justify-content: center;
     color: #ffffff;
+    user-select: none;
 }

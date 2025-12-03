@@ -1,0 +1,83 @@
+.card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 32px;
+    height: 180px;
+
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+}
+
+.photo {
+    width: 200px;
+    height: 180px;
+    border: 1px solid #dddddd;
+    border-radius: 12px 0px 0px 12px;
+    background: #eee center / cover no-repeat;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 32px 32px 32px 0px;
+    gap: 32px;
+
+    width: 548px;
+    height: 180px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+
+    width: 516px;
+    height: 26px;
+}
+
+.title {
+    flex: 1;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    color: #282828;
+}
+
+.removeButton {
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+    user-select: none;
+    cursor: pointer;
+}
+
+.cartLine {
+    display: flex;
+    align-items: flex-end;
+}
+
+.price {
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 110%;
+    color: #282828;
+    margin-left: 32px;
+    margin-right: 16px;
+    margin-bottom: 7px;
+}
+
+.discountPrice {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 130%;
+    text-decoration-line: line-through;
+    color: #8b8b8b;
+    outline: none;
+    margin-bottom: 9px;
+}

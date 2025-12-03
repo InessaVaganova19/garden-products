@@ -5,7 +5,7 @@ import CartIcon from "../CartIcon";
 import Logo from "../Logo";
 import styles from "./index.module.css";
 // import { ShoppingCart } from "lucide-react";
-import { selectCartItems } from '../../store/cartSlice';
+import { selectCartItemCount } from "../../store/cartSlice";
 
 function Header() {
     const navLinks = [
@@ -15,13 +15,15 @@ function Header() {
         { to: "/sales", label: "All Sales" },
     ];
 
-    const cartItems = useSelector(selectCartItems);
+    const cartItemCount = useSelector(selectCartItemCount);
 
     return (
         <header className={styles.header}>
             <nav className={styles.nav} role="navigation">
                 <div className={styles.container}>
-                    <Logo />
+                    <NavLink to="/">
+                        <Logo />
+                    </NavLink>
 
                     <div className={styles.links}>
                         {navLinks.map((link) => (
@@ -39,7 +41,9 @@ function Header() {
                         ))}
                     </div>
 
-                    <CartIcon value={cartItems.length} />
+                    <NavLink to="/cart">
+                        <CartIcon value={cartItemCount} />
+                    </NavLink>
                 </div>
             </nav>
         </header>

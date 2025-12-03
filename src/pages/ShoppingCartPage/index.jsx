@@ -1,6 +1,41 @@
 import React from "react";
-import styles from './index.module.css';
+import styles from "./index.module.css";
+import SectorHeader from "../../components/SectorHeader";
+import { useSelector } from "react-redux";
+import { selectCartItems } from "../../store/cartSlice";
+import CartItem from "../../components/CartItem";
+import { NavLink } from "react-router-dom";
+import Button from "../../components/Button";
 
 export default function ShoppingCartPage() {
-    return <div>ProductPage</div>;
+    const items = useSelector(selectCartItems);
+
+    return (
+        <div className={styles.container + " container"}>
+            <SectorHeader
+                title="Shopping cart"
+                link="Back to the store"
+                to="/"
+            />
+
+            {!items.length && (
+                <>
+                    <p className={styles.emptyText}>
+                        Looks like you have no items in your basket currently.
+                    </p>
+                    <NavLink to="/">
+                        <Button>Continue Shopping</Button>
+                    </NavLink>
+                </>
+            )}
+
+            <div className={styles.line}>
+                <div className={styles.items}>
+                    {items.map((item) => (
+                        <CartItem key={item.id} options={item} />
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
 }
